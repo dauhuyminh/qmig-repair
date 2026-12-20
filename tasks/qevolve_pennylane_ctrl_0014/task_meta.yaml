@@ -1,0 +1,7 @@
+id: qevolve_pennylane_ctrl_0014
+upstream_reference: pennylane/qevolve_pennylane_ctrl_0014
+reconstruction: inverted_gold_patch
+failure_signal: AttributeError: module 'pennylane.pauli' has no attribute 'simplify'
+agent_view: agent_view/
+reference: evaluator/reference/src/program.py
+hidden_tests: evaluator/hidden_tests/

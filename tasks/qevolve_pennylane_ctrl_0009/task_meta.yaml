@@ -1,0 +1,7 @@
+id: qevolve_pennylane_ctrl_0009
+upstream_reference: pennylane/qevolve_pennylane_ctrl_0009
+reconstruction: inverted_gold_patch
+failure_signal: DeviceError: default.qubit.autograd is no longer available
+agent_view: agent_view/
+reference: evaluator/reference/src/program.py
+hidden_tests: evaluator/hidden_tests/

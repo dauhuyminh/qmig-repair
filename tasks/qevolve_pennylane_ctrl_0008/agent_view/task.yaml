@@ -1,0 +1,24 @@
+id: qevolve_pennylane_ctrl_0008
+title: PennyLane: export a two-wire script as OpenQASM 2.0
+ecosystem: pennylane
+category: openqasm_export_helper_migration
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'pennylane==0.44.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `export_qasm()` return an OpenQASM 2.0 text for the two-wire script
+  built by `make_script()`, including the header, the register declaration and
+  the gate lines for the Hadamard and the controlled-NOT.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

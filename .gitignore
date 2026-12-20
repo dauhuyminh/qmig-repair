@@ -1,0 +1,21 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# --- environments (recreate with the setup commands in README) ---
+envs/
+.venv/
+venv/
+
+# --- regenerated scratch ---
+.tmp/
+
+# NOTE: logs/ is deliberately NOT ignored. The batch logs under logs/ are part of
+# the released evidence for Comment 5 (verbatim provider request/response traces)
+# and must survive `git add .`.
+
+# --- secrets: never commit ---
+.env
+*.key

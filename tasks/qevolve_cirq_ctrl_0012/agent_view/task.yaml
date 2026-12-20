@@ -1,0 +1,24 @@
+id: qevolve_cirq_ctrl_0012
+title: Cirq: merge single-qubit gates in a small circuit
+ecosystem: cirq
+category: deprecated_helper_protocol_migration
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'cirq==1.6.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `optimize_circuit()` return a circuit equivalent to `make_circuit()` up
+  to a global phase, with no more operations than the original, and
+  `final_state()` return its final state vector.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

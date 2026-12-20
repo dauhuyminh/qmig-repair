@@ -1,0 +1,25 @@
+id: qevolve_qiskit_ctrl_0001
+title: Qiskit: run a measured Bell circuit
+ecosystem: qiskit
+category: removed_execute_api
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'qiskit==2.3.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `bell_counts(shots)` execute the circuit built by an internal
+  Bell-state constructor on a simulator backend and return the measurement
+  counts, with the total number of counts equal to `shots` and outcomes
+  restricted to the correlated bitstrings of a Bell state.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

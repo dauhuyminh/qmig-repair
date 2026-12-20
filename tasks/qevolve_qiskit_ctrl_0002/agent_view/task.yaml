@@ -1,0 +1,25 @@
+id: qevolve_qiskit_ctrl_0002
+title: Qiskit: run a measured single-qubit circuit
+ecosystem: qiskit
+category: quantuminstance_removal
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'qiskit==2.3.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `run_simple_circuit(shots)` execute the single-qubit
+  Hadamard-then-measure circuit built by `simple_circuit()` on a simulator
+  backend and return counts whose total equals `shots` and whose support is
+  {0, 1}.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

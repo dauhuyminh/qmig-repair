@@ -1,0 +1,23 @@
+id: qevolve_pennylane_ctrl_0014
+title: PennyLane: simplify an operator product
+ecosystem: pennylane
+category: operator_helper_migration
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'pennylane==0.44.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `simplify_matrix()` return the matrix of the simplified product
+  operator built by `make_operator()`, as a 2x2 array.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10
