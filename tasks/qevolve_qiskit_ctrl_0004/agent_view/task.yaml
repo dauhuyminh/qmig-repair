@@ -1,0 +1,24 @@
+id: qevolve_qiskit_ctrl_0004
+title: Qiskit: export a circuit as OpenQASM 2.0
+ecosystem: qiskit
+category: circuit_export_migration
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'qiskit==2.3.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `export_qasm()` return a valid OpenQASM 2.0 text representation of the
+  circuit produced by `make_circuit()`, preserving the qubit and classical
+  register sizes, the Hadamard operation and the measurement mapping.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

@@ -1,0 +1,24 @@
+id: qevolve_pennylane_ctrl_0009
+title: PennyLane: evaluate a single-qubit rotation
+ecosystem: pennylane
+category: legacy_device_name_removal
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'pennylane==0.44.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `run_circuit(x)` evaluate the rotation circuit on a simulator device
+  and return the expectation value as a float; the result must equal cos(x)
+  and the default argument must keep working.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

@@ -1,0 +1,24 @@
+id: qevolve_pennylane_ctrl_0011
+title: PennyLane: execute a one-wire script
+ecosystem: pennylane
+category: execution_keyword_removal
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'pennylane==0.44.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `run_execute(x)` execute the one-wire script from `make_tape(x)` on a
+  simulator device and return the expectation value as a float equal to
+  cos(x).
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

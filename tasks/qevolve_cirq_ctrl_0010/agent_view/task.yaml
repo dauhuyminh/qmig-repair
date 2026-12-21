@@ -1,0 +1,25 @@
+id: qevolve_cirq_ctrl_0010
+title: Cirq: define and run a custom one-qubit gate
+ecosystem: cirq
+category: deprecated_base_class_migration
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'cirq==1.6.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `run_measurements(repetitions)` build the circuit that applies the
+  module's custom one-qubit gate followed by a measurement, run it on the
+  default simulator and return the measured bits as a flat list of length
+  `repetitions`.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

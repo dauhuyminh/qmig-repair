@@ -1,0 +1,24 @@
+id: qevolve_qiskit_ctrl_0007
+title: Qiskit: compute squares with a parallel helper
+ecosystem: qiskit
+category: import_path_rename
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'qiskit==2.3.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `compute_squares(values)` return the squares of `values` in the
+  original order, computed through the parallel helper imported at module
+  scope.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10

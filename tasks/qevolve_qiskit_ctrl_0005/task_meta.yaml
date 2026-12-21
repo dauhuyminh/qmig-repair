@@ -1,0 +1,7 @@
+id: qevolve_qiskit_ctrl_0005
+upstream_reference: qiskit/qevolve_qiskit_ctrl_0005
+reconstruction: inverted_gold_patch
+failure_signal: ImportError: cannot import name 'BasicAer' from 'qiskit'
+agent_view: agent_view/
+reference: evaluator/reference/src/program.py
+hidden_tests: evaluator/hidden_tests/

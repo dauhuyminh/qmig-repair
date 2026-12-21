@@ -1,0 +1,25 @@
+id: qevolve_qiskit_ctrl_0003
+title: Qiskit: bind a parameter value
+ecosystem: qiskit
+category: parameter_binding_migration
+source: reconstructed_controlled_task
+
+runtime:
+  python: '3.11'
+  dependencies:
+    - 'qiskit==2.3.1'
+    - 'pytest==8.3.5'
+
+objective: >-
+  Make `bind_value(value)` return a circuit equivalent to the parameterised
+  circuit from `make_parameterized_circuit()` with the free parameter replaced
+  by `value`, so the result has no free parameters and its unitary is the
+  rotation by that angle.
+
+public_checks:
+  command: 'python -m pytest -q'
+  timeout_seconds: 300
+
+agent_budget:
+  max_iterations: 4
+  max_minutes: 10
