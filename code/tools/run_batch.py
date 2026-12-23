@@ -57,8 +57,8 @@ def completed_runs(runs_dir: Path, retry_errors: bool=False) -> int:
         try:
             v2 = json.loads(v1.read_text(encoding='utf-8')).get('status', '')
         except (json.JSONDecodeError, OSError):
-            v2 = ''
-        if v2 in {'agent_error', 'provider_error', 'error'} and (not retry_errors):
+            continue
+        if v2 in {'agent_error', 'provider_error', 'error'} and retry_errors:
             continue
         v0 += 1
     return v0
@@ -172,7 +172,7 @@ def main() -> int:
             v10.append({'task_id': v15['task_id'], 'mode': v15['mode'], 'repeat': v15['repeat'], 'returncode': 'timeout'})
             print('    -> timeout (process tree killed)')
         elif v21 == 2:
-            v28 = list((Path(v15['runs_dir']) / v15['task_id'] / v15['mode']).glob(f'{v18}_*/report.json'))
+            v28 = list(Path(v15['runs_dir']).glob(f'{v18}_*/report.json'))
             if v28:
                 v11.append({'task_id': v15['task_id'], 'mode': v15['mode'], 'repeat': v15['repeat'], 'returncode': v21})
                 print('    -> exit 2 (completed, ended without an accepted submission)')
